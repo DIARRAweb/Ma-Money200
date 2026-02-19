@@ -246,7 +246,9 @@ rateUsed:rate,
 senderCurrency:senderCur.code,
 receiverCurrency:receiverCur.code,
 reason,
-scheduledFor:scheduleDate
+scheduledFor:scheduleDate,
+executed:false,
+executedAt:null
 });
 messageBox.innerText="📅Transfert programmé";
 resetForm();resetButton();return;
@@ -518,3 +520,4 @@ window.logout=function(){localStorage.removeItem("loggedUser");window.location.h
 </script>
 </body>
 </html>
+

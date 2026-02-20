@@ -311,7 +311,7 @@ resetButton();
 ================================ */
 
 async function processScheduledTransfers(){
-
+console.log(" MOTEUR LANCE ");
 const scheduledRef = ref(db,"scheduledTransfers");
 const snapshot = await get(scheduledRef);
 
@@ -418,7 +418,7 @@ executedAt:Date.now()
 
 /* Vérification toutes les 5 secondes */
 processScheduledTransfers();
-setInterval(processScheduledTransfers,5000);
+setInterval(processScheduledTransfers,15000);
 
 
 
@@ -520,4 +520,5 @@ window.logout=function(){localStorage.removeItem("loggedUser");window.location.h
 </script>
 </body>
 </html>
+
 

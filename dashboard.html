@@ -235,6 +235,7 @@ resetButton();return;
 
 /* ===== TRANSFERT PROGRAMMÉ MULTI-DEVISE FIXÉ ===== */
 
+
 if(scheduleDate){
 await push(ref(db,"scheduledTransfers"),{
 from:sender.phone,
@@ -250,9 +251,13 @@ scheduledFor:scheduleDate,
 executed:false,
 executedAt:null
 });
-messageBox.innerText="📅Transfert programmé";
-resetForm();resetButton();return;
+messageBox.innerText="📅 Transfert programmé";
+resetForm();
+resetButton();
+return;
 }
+
+
 
 /* ===== TRANSFERT IMMÉDIAT ===== */
 
@@ -311,7 +316,7 @@ resetButton();
 ================================ */
 
 async function processScheduledTransfers(){
-console.log(" MOTEUR LANCE ");
+console.log("MOTEUR LANCE");
 const scheduledRef = ref(db,"scheduledTransfers");
 const snapshot = await get(scheduledRef);
 
@@ -520,5 +525,3 @@ window.logout=function(){localStorage.removeItem("loggedUser");window.location.h
 </script>
 </body>
 </html>
-
-
